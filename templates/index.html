@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 Smart City Emergency Mobility Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>CITY<span>SHIELD</span></h1>
+                <p>Emergency Mobility System</p>
+            </div>
+            
+            <div class="status-panel">
+                <div class="status-item" id="cam-status">
+                    <span class="label">Camera ID:</span>
+                    <span class="value" id="val-cam-id">--</span>
+                </div>
+                <div class="status-item" id="detect-status">
+                    <span class="label">Ambulance:</span>
+                    <span class="value" id="val-ambulance">No</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Traffic Count:</span>
+                    <span class="value" id="val-count">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Congestion:</span>
+                    <span class="value btn-density" id="val-density">Low</span>
+                </div>
+            </div>
+
+            <div class="metric-cards">
+                <div class="card">
+                    <h3>Priority Score</h3>
+                    <div class="score" id="val-priority">0</div>
+                </div>
+                <div class="card">
+                    <h3>ETA to Hospital</h3>
+                    <div class="score" id="val-eta">--</div>
+                </div>
+                <div class="card highlight">
+                    <h3>Time Saved</h3>
+                    <div class="score" id="val-saved">0m</div>
+                </div>
+            </div>
+
+            <div class="system-logs">
+                <h3>System Logs</h3>
+                <ul id="log-list">
+                    <li>System initialized...</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="presentation-controls">
+                    <button id="btn-mock" class="btn btn-primary">🚨 Trigger Mock Detection</button>
+                    <button id="btn-reset" class="btn btn-outline">Reset Simulation</button>
+                    <div class="time-overlay">
+                        LIVE: <span id="clock">00:00:00</span>
+                    </div>
+                </div>
+                <div id="corridor-alert" class="corridor-alert hidden">
+                    GREEN CORRIDOR ACTIVATED
+                </div>
+            </header>
+
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <!-- Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

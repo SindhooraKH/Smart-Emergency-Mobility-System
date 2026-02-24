@@ -1,0 +1,8 @@
+path: F:/ACCIDENT_ANALYSIS/dataset
+
+train: images/train
+val: images/val
+
+names:
+  0: ambulance
+  1: non_ambulance

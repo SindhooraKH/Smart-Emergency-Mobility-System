@@ -1,0 +1,21 @@
+venv/
+__pycache__/
+
+# Models
+*.pt
+*.pth
+
+# Media
+*.mp4
+*.avi
+*.wav
+*.jpg
+*.png
+
+# Datasets
+dataset/
+vision_images/
+data/
+
+# Environment
+.env
